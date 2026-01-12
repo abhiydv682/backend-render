@@ -1,17 +1,23 @@
 const express = require('express');
 const router = express.Router();
-
-// 1. Import Middlewares
-const auth = require('../middleware/auth');
-const upload = require('../middleware/multer'); // Make sure this exports the multer instance
-
-// 2. Import Controller
 const fileController = require('../controllers/fileController');
+const auth = require('../middleware/auth');
+const { uploadFile } = require('../controllers/fileController');
+const upload = require('../middleware/multer');
 
-// 3. Define Routes
-// Double check that fileController.uploadFile is not undefined
-router.post('/upload', auth, upload.single('file'), fileController.uploadFile);
-router.get('/myfiles', auth, fileController.getUserFiles);
-router.delete('/:id', auth, fileController.deleteFile);
+router.post('/upload', auth, upload.single('file'), uploadFile);
+router.get('/myfiles', auth, fileController.getMyFiles);
+router.post('/share', auth, fileController.shareFile);
+router.get('/shared-with-me', auth, fileController.getSharedFiles);
+router.get('/shared-by-me', auth, fileController.getFilesIShared);
+router.delete('/share/:accessId', auth, fileController.revokeShare); 
+router.delete('/:id', auth, fileController.deleteFile); 
+router.put(
+    '/edit/:id',
+    auth,
+    upload.single('file'),
+    fileController.editSharedFile
+);
+
 
 module.exports = router;

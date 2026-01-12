@@ -9,13 +9,14 @@ cloudinary.config({
 });
 
 const storage = new CloudinaryStorage({
-    cloudinary: cloudinary,
+    cloudinary,
     params: {
         folder: 'mini_drive',
-        allowed_formats: ['jpg', 'png', 'pdf'],
-    },
+        resource_type: 'auto', // IMPORTANT for pdf, images, etc
+        allowed_formats: ['jpg', 'png', 'pdf', 'docx']
+    }
 });
 
 const upload = multer({ storage });
 
-module.exports = upload; // Must be exported like this
+module.exports = upload;
