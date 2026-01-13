@@ -6,7 +6,12 @@ require('dotenv').config();
 const app = express();
 
 // 1. Middleware
-app.use(cors());
+app.use(cors({
+    origin: 'https://frontend-vercel-rho-bay.vercel.app',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+}));
 app.use(express.json());
 
 // 2. Database Connection (Required for your controllers to work)
